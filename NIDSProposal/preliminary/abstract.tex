@@ -1,0 +1,37 @@
+% Abstract heading
+\chapter*{ABSTRACT}
+
+% Add Abstract to the Table of Contents
+\phantomsection
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+\vspace{0.5cm}
+
+A Network Intrusion Detection System (NIDS) plays an important role
+in identifying malicious activities within computer networks.
+However, machine learning-based intrusion detection systems may
+face challenges such as false alarms, computational overhead,
+limited explainability, and reduced generalization across different
+network environments. This project aims to design and experimentally
+evaluate a lightweight and explainable machine learning-based NIDS
+to address these challenges.
+
+The proposed system will use the CIC-IDS2017 dataset for model
+development and evaluation. Random Forest will be implemented as
+the primary classifier, with Decision Tree as a baseline model and
+Isolation Forest for a separate anomaly detection experiment.
+SHAP will be used to explain selected predictions, while Zeek will
+support live network flow monitoring and feature extraction.
+The system will be evaluated using detection performance,
+false positive rate, inference latency, resource consumption,
+and explainability. A dashboard will present detected threats
+and relevant explanations. The expected outcome is a practical
+NIDS prototype that balances detection performance,
+computational efficiency, and interpretability.
+
+\vspace{0.5cm}
+
+\noindent
+\textbf{Keywords:}
+\textit{Explainable AI, Intrusion Detection, Machine Learning,
+Network Security, SHAP}

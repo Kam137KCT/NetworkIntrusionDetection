@@ -1,0 +1,291 @@
+\chapter{Methodology}
+
+The methodology describes the systematic approach
+that will be followed to design, develop, implement,
+and evaluate the proposed Network Intrusion Detection
+System. The project will adopt a modular development
+approach in which individual components are developed
+and tested before being integrated into the complete
+system.
+
+The proposed methodology combines offline machine
+learning model development with live network traffic
+monitoring. The CIC-IDS2017 dataset will be used
+for data preprocessing, model training, and
+experimental evaluation. Random Forest will serve
+as the primary supervised classification model,
+while Decision Tree will be used as a baseline
+and Isolation Forest will be investigated separately
+for unsupervised anomaly detection.
+
+For live monitoring, Zeek will collect network
+connection information from a controlled testing
+environment. The extracted network flow features
+will be validated and aligned with the features
+expected by the trained model before performing
+intrusion detection. SHAP will provide explanations
+for selected predictions, and a Streamlit dashboard
+will present detection results, alerts, and relevant
+performance information.
+
+The system will be evaluated using detection
+performance metrics, computational resource
+consumption, processing latency, and explainability.
+The following sections describe the proposed
+architecture, operational workflow, development
+model, and implementation tools.
+
+\section{Basic System Architecture}
+
+The proposed Network Intrusion Detection System
+consists of two major operational components:
+offline model development and live network
+monitoring. These components work together to
+provide machine learning-based intrusion detection
+with explainable results.
+
+The offline model development component uses the
+CIC-IDS2017 dataset to prepare network traffic data,
+perform preprocessing, and train the machine
+learning models. Random Forest is selected as the
+primary classification model, while Decision Tree
+is implemented as a baseline for comparison.
+Isolation Forest is evaluated separately to
+investigate unsupervised anomaly detection.
+
+After training and evaluation, the selected
+trained model is integrated into the live detection
+pipeline. During live monitoring, Zeek collects
+network connection information from the controlled
+network environment. A feature extraction and
+alignment component processes the collected
+information to ensure compatibility with the
+features expected by the trained model.
+
+The machine learning detection engine then
+classifies the extracted network flows as either
+BENIGN or MALICIOUS. For selected predictions,
+SHAP generates explanations by identifying the
+features that contribute to the model's decision.
+The results, alerts, and explanations are presented
+through a Streamlit-based dashboard for the
+network administrator.
+
+The proposed system is designed for intrusion
+detection, monitoring, and alert generation.
+It does not automatically block network traffic
+or perform intrusion prevention.
+
+\section{Operational Block Diagram}
+
+The operational block diagram illustrates the
+workflow of the proposed Network Intrusion
+Detection System. It consists of an offline
+model development pipeline and a live network
+monitoring pipeline. The trained machine
+learning model developed during the offline
+phase is integrated into the live detection
+pipeline to classify network traffic.
+
+
+\begin{figure}[H]
+\centering
+
+\includegraphics[
+    width=0.95\textwidth
+]{figures/BlockDiagram.png}
+
+\caption{Operational Block Diagram of the Proposed NIDS}
+\label{fig:operational-block-diagram}
+
+\end{figure}
+
+
+The operational workflow begins with the offline
+model development phase, where the CIC-IDS2017
+dataset is processed and used to train the
+supervised machine learning models. The selected
+trained model is then integrated into the live
+detection engine.
+
+During live operation, Zeek monitors network
+traffic and generates connection information.
+The feature extraction component prepares and
+aligns the required features with the input
+format expected by the trained model. The
+detection engine then classifies each processed
+network flow as BENIGN or MALICIOUS.
+
+For selected predictions, SHAP generates feature
+contribution explanations to improve the
+interpretability of detection results. Finally,
+the Streamlit dashboard presents classification
+results, intrusion alerts, and relevant
+explanations to the network administrator.
+
+\section{Software Development Life Cycle Model}
+
+The proposed Network Intrusion Detection System
+will follow the Iterative and Incremental Software
+Development Life Cycle (SDLC) model. This model
+allows the system to be developed in smaller
+functional modules, where each module is
+implemented, tested, and improved through
+successive iterations.
+
+The iterative approach is suitable for this
+project because the proposed system consists of
+multiple components, including dataset
+preprocessing, machine learning model development,
+live network monitoring, feature extraction,
+intrusion detection, explainability, and dashboard
+development. Developing these components
+incrementally will make it easier to identify
+implementation issues and improve individual
+modules before integrating them into the complete
+system.
+
+The development process will consist of the
+following iterations:
+
+\begin{enumerate}
+
+    \item \textbf{Iteration 1: Requirement Analysis
+    and Planning}
+
+    Identify the project requirements, define the
+    system scope, review relevant literature, and
+    prepare the development plan.
+
+    \item \textbf{Iteration 2: Dataset Preparation
+    and Preprocessing}
+
+    Acquire the CIC-IDS2017 dataset, analyze its
+    characteristics, handle missing or invalid
+    records, and prepare the data for model
+    development.
+
+    \item \textbf{Iteration 3: Machine Learning
+    Model Development}
+
+    Implement Random Forest and Decision Tree
+    classifiers for binary intrusion detection.
+    Conduct a separate experiment using
+    Isolation Forest for anomaly detection.
+
+    \item \textbf{Iteration 4: Explainability
+    Implementation}
+
+    Integrate SHAP to explain selected model
+    predictions and evaluate the computational
+    overhead of generating explanations.
+
+    \item \textbf{Iteration 5: Live Network
+    Monitoring and Integration}
+
+    Configure Zeek to monitor network traffic,
+    extract the required features, and integrate
+    the trained model into the live detection
+    pipeline.
+
+    \item \textbf{Iteration 6: Dashboard
+    Development}
+
+    Develop a Streamlit dashboard to display
+    detection results, alerts, explanations, and
+    relevant performance information.
+
+    \item \textbf{Iteration 7: Testing and
+    Evaluation}
+
+    Test the integrated system and evaluate
+    detection performance, processing latency,
+    resource consumption, and explainability.
+
+\end{enumerate}
+
+At the end of each iteration, the developed
+components will be tested and reviewed. Feedback
+from testing will be used to improve the
+components before proceeding to the next
+iteration. This approach will support systematic
+development and reduce integration risks.
+
+\section{Tools Used}
+
+Various tools, programming languages, libraries,
+and frameworks will be used during the development
+and evaluation of the proposed Network Intrusion
+Detection System. Each tool will support a
+specific development or operational requirement.
+
+\begin{itemize}
+
+    \item \textbf{Python}
+    \begin{itemize}
+        \item Primary programming language for data preprocessing.
+        \item Implementation of machine learning algorithms.
+        \item Integration of different system components.
+    \end{itemize}
+
+    \item \textbf{Scikit-learn}
+    \begin{itemize}
+        \item Implementation of Random Forest, Decision Tree, and Isolation Forest algorithms.
+        \item Model evaluation and performance measurement.
+    \end{itemize}
+
+    \item \textbf{Pandas and NumPy}
+    \begin{itemize}
+        \item Data manipulation and preprocessing.
+        \item Numerical operations and feature preparation.
+    \end{itemize}
+
+    \item \textbf{SHAP}
+    \begin{itemize}
+        \item Explainability of selected machine learning predictions.
+        \item Identification of feature contribution values to understand model decisions.
+    \end{itemize}
+
+    \item \textbf{Zeek}
+    \begin{itemize}
+        \item Live network monitoring.
+        \item Collection of network connection logs.
+    \end{itemize}
+
+    \item \textbf{Streamlit}
+    \begin{itemize}
+        \item Development of the NIDS dashboard.
+        \item Display of detection results, alerts, explanations, and performance information.
+    \end{itemize}
+
+    \item \textbf{Wireshark}
+    \begin{itemize}
+        \item Network packet inspection.
+        \item Network troubleshooting during controlled testing.
+    \end{itemize}
+
+    \item \textbf{Ubuntu Linux}
+    \begin{itemize}
+        \item Environment for configuring and running Zeek.
+        \item Conducting live network monitoring experiments.
+    \end{itemize}
+
+    \item \textbf{VirtualBox}
+    \begin{itemize}
+        \item Creation and management of virtual machines.
+        \item Establishment of a controlled network testing environment.
+    \end{itemize}
+
+    \item \textbf{Overleaf and LaTeX}
+    \begin{itemize}
+        \item Preparation and formatting of the project proposal.
+        \item Preparation of final project documentation.
+    \end{itemize}
+
+\end{itemize}
+
+The selected tools provide the necessary
+environment for implementing the proposed
+system, from dataset preparation and model
+development to live network monitoring,
+explainability, visualization, and evaluation.

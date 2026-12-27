@@ -1,0 +1,281 @@
+\chapter{Introduction}
+
+\section{Background Information}
+
+The rapid growth of computer networks and internet-based services
+has made network communication an essential part of modern
+organizations, businesses, and institutions. However, increased
+network connectivity has also expanded the potential attack
+surface, exposing systems to various cybersecurity threats.
+Unauthorized access, denial-of-service attacks, port scanning,
+malware communication, and other malicious activities can
+compromise the confidentiality, integrity, and availability
+of network resources.
+
+To address these threats, organizations employ security
+mechanisms such as firewalls, intrusion detection systems,
+and intrusion prevention systems. An Intrusion Detection
+System (IDS) monitors activities occurring within a computer
+system or network and analyzes them to identify possible
+security incidents. A Network Intrusion Detection System
+(NIDS) specifically monitors network traffic across selected
+network segments and examines communication patterns to
+identify suspicious or potentially malicious activities
+\cite{scarfone2007}. Unlike an Intrusion Prevention System
+(IPS), which may attempt to stop detected threats, the primary
+role of the proposed NIDS is to detect suspicious network
+activities, generate alerts, and provide information that
+can assist security administrators in investigating potential
+threats.
+
+Traditional intrusion detection approaches commonly include
+signature-based and anomaly-based detection. Signature-based
+detection identifies suspicious activities by comparing
+observed network traffic against predefined patterns of
+known attacks. Although this approach can be effective for
+recognized threats, its effectiveness depends on the
+availability and maintenance of attack signatures. Anomaly-based
+detection, on the other hand, identifies deviations from
+established patterns of normal network behaviour. However,
+unusual but legitimate network activities may also be
+classified as suspicious, potentially increasing false
+alarms \cite{scarfone2007}.
+
+Machine learning (ML) provides another approach to network
+intrusion detection by enabling models to learn patterns
+from network traffic data and classify observed activities.
+Network traffic can be represented using statistical
+features extracted from communication flows, such as flow
+duration, packet counts, byte counts, packet lengths, and
+inter-arrival times. Supervised learning algorithms can
+learn to distinguish between benign and malicious traffic
+using labelled datasets, while unsupervised learning
+algorithms can identify unusual patterns without requiring
+labels for every observation. However, the practical
+effectiveness of machine learning-based NIDS depends on
+factors such as data quality, feature consistency,
+generalization, detection performance, and computational
+requirements.
+
+Another important challenge is the explainability of
+machine learning predictions. Complex or ensemble-based
+models may produce accurate classifications without
+clearly indicating why a particular network flow was
+identified as malicious. Explainable Artificial Intelligence
+(XAI) techniques can help address this limitation by
+providing information about the features that influence
+individual predictions. This can support security
+administrators in interpreting alerts and investigating
+suspicious activities.
+
+In this context, this project proposes the design and
+experimental evaluation of a lightweight and explainable
+machine learning-based Network Intrusion Detection System.
+The proposed system will use the CIC-IDS2017 dataset for
+model development and evaluation, with network flow
+features serving as inputs to the classification models
+\cite{sharafaldin2018}. Random Forest will be used as the
+primary classification model, while Decision Tree will
+provide a baseline for comparison. Isolation Forest will
+also be investigated separately as an unsupervised anomaly
+detection approach. SHAP will be incorporated to explain
+selected model predictions, and Zeek will support live
+network monitoring and flow information collection.
+The system will focus on detecting suspicious activities,
+generating alerts, and presenting relevant explanations
+through a monitoring dashboard.
+
+\section{Problem Statement}
+
+The increasing complexity of cyber threats and the continuous
+growth of network traffic have made reliable network intrusion
+detection a challenging task. Although machine learning-based
+approaches have demonstrated potential for identifying malicious
+network activities, their practical deployment involves several
+challenges that affect detection reliability, computational
+efficiency, and interpretability.
+
+One major challenge is the occurrence of false positives and
+false negatives during intrusion detection. False positives
+occur when legitimate network traffic is incorrectly classified
+as malicious, while false negatives occur when malicious traffic
+is incorrectly identified as benign. A high false positive rate
+can generate excessive security alerts and increase the workload
+of network administrators, whereas false negatives may allow
+potentially harmful activities to remain undetected. Therefore,
+evaluating intrusion detection models requires more than
+considering overall classification accuracy.
+
+Another significant challenge is the generalization of machine
+learning models across different network environments.
+Network traffic characteristics may vary depending on network
+configuration, user behaviour, applications, and attack
+patterns. Consequently, a model trained and evaluated using
+a particular dataset may not maintain similar performance
+when exposed to traffic with different characteristics.
+This creates a need to examine model performance carefully
+and investigate its ability to generalize beyond the training
+data.
+
+Computational efficiency is also an important consideration
+for practical NIDS deployment. Network monitoring systems
+must process incoming traffic and analyze network flows
+without introducing excessive processing delays or resource
+consumption. In addition, explainability techniques used
+to interpret machine learning predictions may introduce
+additional computational overhead. Thus, there is a need
+to investigate the balance between detection performance,
+inference latency, resource utilization, and explanation
+generation time.
+
+Furthermore, complex machine learning models may provide
+limited information about the reasons behind their
+classification decisions. Without understandable explanations,
+security administrators may find it difficult to interpret
+alerts and investigate suspicious network activities.
+Explainability techniques can provide insight into the
+features influencing individual predictions and improve
+the interpretability of the detection process.
+
+Considering these challenges, the central problem addressed
+by this project is how to design and experimentally evaluate
+a lightweight and explainable machine learning-based NIDS
+that can identify malicious network traffic while maintaining
+reliable detection performance, low false positive rates,
+reasonable computational requirements, and interpretable
+predictions. The project will investigate these aspects
+using public intrusion detection datasets and controlled
+live network monitoring experiments.
+
+\section{Objectives}
+
+\subsection{General Objective}
+
+The general objective of this project is to design and experimentally
+evaluate a lightweight and explainable machine learning-based
+Network Intrusion Detection System capable of identifying
+malicious network activities while maintaining reliable
+detection performance, computational efficiency, and
+interpretable predictions.
+
+\subsection{Specific Objectives}
+
+The specific objectives of this project are:
+
+\begin{enumerate}
+    \item To collect, preprocess, and analyze network traffic
+    data using the CIC-IDS2017 dataset for developing and
+    evaluating machine learning-based intrusion detection models.
+
+    \item To develop a supervised machine learning-based
+    intrusion detection model using Random Forest and establish
+    a Decision Tree model as a baseline for performance comparison.
+
+    \item To investigate the use of Isolation Forest as an
+    unsupervised anomaly detection approach for identifying
+    unusual network traffic patterns.
+
+    \item To integrate SHAP-based explainability techniques
+    to interpret selected machine learning predictions and
+    identify influential network traffic features.
+
+    \item To integrate Zeek-based live network monitoring
+    and network flow feature extraction with the developed
+    detection model.
+
+    \item To experimentally evaluate the proposed system
+    using detection performance, false positive rate,
+    computational resource utilization, inference latency,
+    and explanation generation time.
+\end{enumerate}
+
+\section{Scope and Applications}
+
+\subsection{Project Scope}
+
+The project focuses on the design, implementation, and
+experimental evaluation of a lightweight and explainable
+machine learning-based Network Intrusion Detection System.
+The proposed system will monitor network traffic, extract
+relevant network flow features, classify traffic as benign
+or malicious, generate alerts, and provide explanations
+for selected predictions.
+
+The primary dataset for model development and evaluation
+will be CIC-IDS2017, which contains labelled network traffic
+representing benign activities and different categories
+of attacks. The dataset will be used to develop and evaluate
+the supervised classification models. Random Forest will
+serve as the primary detection model, while Decision Tree
+will be implemented as a baseline. Isolation Forest will
+be investigated separately as an unsupervised anomaly
+detection approach.
+
+The system will use network flow-based features, including
+flow duration, packet counts, byte counts, packet length
+statistics, and inter-arrival time statistics. Data
+preprocessing, feature selection, and model evaluation
+will be performed to prepare the dataset for machine
+learning experiments. Appropriate data splitting
+strategies will be considered to reduce data leakage
+and obtain a more reliable assessment of model performance.
+
+For explainability, SHAP will be integrated to identify
+features influencing selected model predictions.
+The live monitoring component will use Zeek to collect
+network connection information and extract compatible
+features for real-time or near-real-time inference.
+A dashboard will be developed to display monitored flows,
+detection alerts, selected explanations, and relevant
+system performance information.
+
+The experimental evaluation will consider classification
+metrics such as accuracy, precision, recall, F1-score,
+false positive rate, and false negative rate. Computational
+performance will also be examined through inference latency,
+explanation generation time, processing throughput, and
+CPU and memory utilization. Controlled network experiments
+will be conducted in a virtualized environment to demonstrate
+the integration of live monitoring and detection.
+
+The project is limited to intrusion detection and
+explanation. It will not automatically block network
+connections, modify firewall rules, or perform automated
+incident response. Furthermore, the system will not claim
+guaranteed detection of previously unseen or zero-day
+attacks. Its effectiveness will be assessed within the
+datasets, features, and experimental environments used
+during development and evaluation.
+
+\subsection{Applications}
+
+The proposed system may have applications in the following
+areas:
+
+\begin{enumerate}
+    \item \textbf{Network Security Monitoring:}
+    Monitoring network traffic to identify suspicious
+    communication patterns and potentially malicious
+    activities.
+
+    \item \textbf{Small and Medium-Sized Organizations:}
+    Providing a prototype detection and monitoring solution
+    that can be experimentally evaluated under limited
+    computational resources.
+
+    \item \textbf{Educational and Research Environments:}
+    Supporting practical learning and research in network
+    security, machine learning, intrusion detection, and
+    explainable artificial intelligence.
+
+    \item \textbf{Security Analysis and Investigation:}
+    Providing feature-level explanations that can assist
+    administrators in understanding why selected network
+    flows were classified as suspicious.
+
+    \item \textbf{Experimental Evaluation of NIDS:}
+    Serving as a test platform for comparing detection
+    algorithms, evaluating computational overhead, and
+    investigating model generalization across network
+    environments.
+\end{enumerate}

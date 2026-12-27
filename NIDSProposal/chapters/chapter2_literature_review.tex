@@ -1,0 +1,224 @@
+\chapter{Literature Review}
+
+Network intrusion detection has traditionally relied on
+signature-based and anomaly-based approaches. Signature-based
+detection identifies malicious activities by comparing
+observed network traffic against previously identified
+attack patterns. Although this approach is effective for
+detecting known threats, its effectiveness depends on
+regularly updated attack signatures. Consequently,
+previously unidentified attack patterns may remain
+undetected. Anomaly-based detection attempts to identify
+deviations from established patterns of normal network
+behaviour. However, legitimate changes in network behaviour
+may also trigger alerts, resulting in false positives.
+The National Institute of Standards and Technology
+discusses these approaches and their characteristics
+in its guide to intrusion detection and prevention
+systems \cite{scarfone2007}.
+
+Machine learning has emerged as an important research
+direction in network intrusion detection because it enables
+detection models to learn patterns from network traffic
+data. Depending on the availability of labelled training
+data, machine learning approaches can broadly be classified
+into supervised and unsupervised learning. Supervised
+learning uses labelled network traffic records to train
+classification models, where each record contains a set
+of input features and an associated class label, such
+as BENIGN or MALICIOUS. Algorithms including Decision
+Tree, Random Forest, Support Vector Machine, and other
+classifiers have been investigated for network intrusion
+detection.
+
+Random Forest is an ensemble learning algorithm that
+combines predictions from multiple decision trees.
+Its ability to model nonlinear relationships and handle
+large feature sets makes it a relevant candidate for
+network traffic classification. Decision Tree models,
+on the other hand, provide a relatively simple
+classification structure and can serve as a baseline
+for evaluating more complex models. Chua and Salam
+evaluated different machine learning algorithms for
+network-based intrusion detection using progressive
+datasets. Their research highlights that model
+performance can vary across datasets and that some
+algorithms may exhibit overfitting under particular
+evaluation conditions \cite{chua2023}. These findings
+support the need to evaluate classifiers carefully
+rather than relying exclusively on performance obtained
+from a single dataset or experimental setting.
+
+Unsupervised learning provides another approach by
+identifying patterns and deviations in data without
+requiring predefined class labels during training.
+Isolation Forest is an example of an unsupervised
+anomaly detection algorithm that identifies unusual
+observations through an isolation-based approach.
+However, supervised classification and unsupervised
+anomaly detection represent different learning tasks
+and should be evaluated separately.
+
+The quality and characteristics of network traffic
+datasets also play an important role in the development
+of machine learning-based intrusion detection systems.
+A dataset should contain representative network traffic,
+relevant features, and reliable labels to support model
+training and evaluation. Earlier intrusion detection
+datasets have been widely used in research, but changes
+in network technologies and attack behaviours have
+created a need for more recent and representative
+datasets.
+
+Sharafaldin et al. introduced the CIC-IDS2017 dataset
+to provide a more representative collection of benign
+and malicious network traffic for intrusion detection
+research. The dataset contains labelled network traffic
+generated through different benign activities and
+simulated attacks. It provides flow-based features
+that can be used to investigate network traffic
+classification and evaluate machine learning models
+\cite{sharafaldin2018}. Its availability and labelled
+traffic records make it a suitable starting point
+for the development and experimental evaluation
+of the proposed system.
+
+Although CIC-IDS2017 provides a useful benchmark for
+network intrusion detection research, its data quality
+and construction process also require consideration.
+Engelen et al. investigated several issues related
+to traffic generation, flow construction, feature
+extraction, and labelling in the dataset. Their study
+highlights the importance of carefully examining
+dataset records and labels before using them for
+model development and evaluation \cite{engelen2021}.
+Therefore, the proposed system will include appropriate
+data validation and preprocessing to handle missing
+values, duplicate records, and invalid feature values.
+
+However, the performance of a machine learning model
+on a particular dataset does not necessarily indicate
+that it will perform equally well in another network
+environment. Network configurations, user activities,
+applications, and traffic characteristics may differ
+between datasets and real-world networks. Cantone
+et al. investigated cross-dataset generalization
+in machine learning-based network intrusion detection
+and highlighted the importance of evaluating models
+beyond a single dataset \cite{cantone2024}. Similarly,
+D'hooge et al. investigated the generalization
+performance of supervised machine learning models
+when applied to novel but related network traffic
+samples. Their research emphasizes that strong
+performance on familiar data does not necessarily
+guarantee reliable detection on previously unseen
+network samples \cite{dhooge2023}. These studies
+indicate that evaluation strategies should consider
+the possibility of performance degradation when
+models encounter network traffic with characteristics
+different from those observed during training.
+
+Another important concern in intrusion detection
+research is the selection of appropriate evaluation
+metrics. Classification accuracy alone may not provide
+a complete picture of detection performance, particularly
+when datasets contain imbalanced classes. Precision,
+recall, F1-score, false positive rate, and false negative
+rate provide additional information about the ability
+of a detection model to identify malicious traffic
+while avoiding unnecessary alerts. In practical
+network monitoring environments, computational
+requirements and processing latency are also important
+because detection systems must analyze network traffic
+without introducing excessive delays or resource
+consumption.
+
+Explainability is another significant consideration
+in machine learning-based intrusion detection.
+Although complex models may achieve useful classification
+performance, understanding the reasons behind individual
+predictions can be difficult. Explainable Artificial
+Intelligence techniques aim to provide insight into
+the factors influencing model decisions. SHapley
+Additive exPlanations (SHAP) is a model explanation
+approach based on Shapley values that estimates
+the contribution of individual features to a prediction.
+Lundberg and Lee introduced SHAP as a unified framework
+for interpreting machine learning model predictions
+\cite{lundberg2017}. In network intrusion detection,
+such explanations can help identify which network
+traffic characteristics influenced a model to classify
+a flow as suspicious.
+
+The application of explainable artificial intelligence
+in network intrusion detection has also been investigated
+by Barnard et al. They proposed an approach combining
+machine learning-based intrusion detection with
+SHAP-based explanations to improve the interpretability
+of detection decisions \cite{barnard2022}. Although
+their approach uses a different machine learning
+architecture, their work demonstrates the relevance
+of integrating explainability into network security
+systems and provides research support for investigating
+SHAP-based explanations in the proposed Random
+Forest-based NIDS.
+
+Recent research has also investigated explainability
+in machine learning-based network intrusion detection.
+Kumar and Thing examined the explainability of
+state-of-the-art online network intrusion detection
+systems, highlighting the relevance of understanding
+model decisions in practical detection environments
+\cite{kumar2024}. However, explanation generation
+may introduce additional computational overhead.
+Therefore, the use of explainability techniques
+in a lightweight NIDS should consider both the
+usefulness of the explanations and the time and
+resources required to generate them.
+
+Live network monitoring is another important aspect
+of practical intrusion detection. Public datasets
+are useful for developing and evaluating detection
+models, but they do not by themselves demonstrate
+whether a trained model can process traffic collected
+from an operational network environment. Zeek is
+an open-source network traffic analyzer commonly
+used for network security monitoring. It generates
+structured connection and application-level logs
+from observed network traffic, which can be processed
+by external applications for further analysis
+\cite{zeekdocs}. These logs can support network
+analysis and provide information for extracting
+features used by intrusion detection models. However,
+features obtained from live monitoring tools must
+be carefully aligned with the feature definitions
+and units used during model training to maintain
+consistency between offline and live inference.
+
+Based on the reviewed literature, several challenges
+remain relevant to the development of practical
+machine learning-based network intrusion detection
+systems. These include maintaining reliable detection
+performance, reducing false alarms, evaluating
+generalization across different network environments,
+controlling computational overhead, and providing
+understandable explanations for model predictions.
+Furthermore, integrating offline model development
+with live network monitoring requires consistent
+network flow feature extraction and processing.
+
+This project addresses these challenges through
+the design and experimental evaluation of a lightweight
+and explainable machine learning-based Network
+Intrusion Detection System. The proposed approach
+will use CIC-IDS2017 for model development and
+evaluation, Random Forest as the primary supervised
+classifier, Decision Tree as a baseline, and Isolation
+Forest for a separate unsupervised anomaly detection
+experiment. SHAP will be used to explain selected
+predictions, while Zeek will support live network
+monitoring and flow information collection. The
+system will be evaluated using detection performance,
+false positive rate, inference latency, processing
+throughput, resource utilization, and explanation
+generation time.

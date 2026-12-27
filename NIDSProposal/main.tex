@@ -1,0 +1,286 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ==========================================
+% PAGE LAYOUT AND MARGINS
+% ==========================================
+
+\usepackage[
+    a4paper,
+    top=1.25in,
+    bottom=1in,
+    right=1in,
+    left=1.5in,
+    headheight=14pt,
+    headsep=0.25in,
+    footskip=0.25in
+]{geometry}
+
+
+% ==========================================
+% HEADER AND FOOTER
+% ==========================================
+
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Page style for chapter-opening pages
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+
+% ==========================================
+% FONT CONFIGURATION
+% ==========================================
+
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+
+% ==========================================
+% LINE SPACING
+% ==========================================
+
+\usepackage{setspace}
+\onehalfspacing
+
+
+% ==========================================
+% PARAGRAPH FORMATTING
+% ==========================================
+
+\usepackage{parskip}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+
+% ==========================================
+% MATHEMATICAL EXPRESSIONS
+% ==========================================
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+
+% ==========================================
+% IMAGES AND GRAPHICS
+% ==========================================
+
+\usepackage{graphicx}
+\usepackage{float}
+
+
+% ==========================================
+% TABLES
+% ==========================================
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+
+% ==========================================
+% COLORS AND CAPTIONS
+% ==========================================
+
+\usepackage{xcolor}
+
+\usepackage{caption}
+\captionsetup{
+    justification=centering,
+    font=normalsize
+}
+
+
+% ==========================================
+% CHAPTER AND SECTION FORMATTING
+% ==========================================
+
+\usepackage{titlesec}
+
+\titleformat{\chapter}
+    {\normalfont\bfseries\fontsize{16}{19}\selectfont}
+    {CHAPTER \thechapter:}
+    {0.5em}
+    {\MakeUppercase}
+
+\titleformat{\section}
+    {\normalfont\bfseries\fontsize{14}{17}\selectfont}
+    {\thesection}
+    {1em}
+    {}
+
+\titleformat{\subsection}
+    {\normalfont\bfseries\fontsize{13}{16}\selectfont}
+    {\thesubsection}
+    {1em}
+    {}
+
+\titleformat{\subsubsection}
+    {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+    {\thesubsubsection}
+    {1em}
+    {}
+
+
+% ==========================================
+% PROJECT INFORMATION
+% ==========================================
+
+\newcommand{\projectcode}{ENCT 413}
+
+\newcommand{\projecttitle}{
+    DESIGN AND EXPERIMENTAL EVALUATION OF A
+    LIGHTWEIGHT AND EXPLAINABLE MACHINE LEARNING-BASED
+    NETWORK INTRUSION DETECTION SYSTEM
+}
+
+\newcommand{\department}{
+    Department of Electronics and Computer Engineering
+}
+
+\newcommand{\college}{
+    Himalaya College of Engineering
+}
+
+\newcommand{\university}{
+    Tribhuvan University
+}
+
+
+% ==========================================
+% TIKZ DIAGRAMS
+% ==========================================
+
+\usepackage{tikz}
+
+\usetikzlibrary{
+    positioning,
+    arrows.meta,
+    shapes.geometric,
+    fit,
+    backgrounds
+}
+
+
+% ==========================================
+% GANTT CHART
+% ==========================================
+
+\usepackage{pgfgantt}
+
+
+% ==========================================
+% HYPERLINKS
+% ==========================================
+
+\usepackage[hidelinks]{hyperref}
+
+
+% ==========================================
+% DOCUMENT BEGINS
+% ==========================================
+
+\begin{document}
+
+
+% ==========================================
+% COVER PAGE
+% ==========================================
+
+\input{preliminary/cover.tex}
+
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+
+\input{preliminary/titlepage.tex}
+
+
+% ==========================================
+% PRELIMINARY PAGES
+% ==========================================
+
+\pagenumbering{roman}
+\setcounter{page}{3}
+
+
+% Abstract
+\input{preliminary/abstract.tex}
+
+
+% Table of Contents
+\tableofcontents
+
+
+% List of Figures
+\input{preliminary/list_of_figures.tex}
+
+
+% List of Tables
+\input{preliminary/list_of_tables.tex}
+
+
+% List of Abbreviations
+\input{preliminary/abbreviations.tex}
+
+
+% ==========================================
+% MAIN CHAPTERS
+% ==========================================
+
+\clearpage
+\pagenumbering{arabic}
+
+
+% Chapter 1: Introduction
+\input{chapters/chapter1_introduction.tex}
+
+
+% Chapter 2: Literature Review
+\input{chapters/chapter2_literature_review.tex}
+
+
+% Chapter 3: Requirement Analysis and System Design
+\input{chapters/chapter3_requirement_analysis.tex}
+
+
+% Chapter 4: Methodology
+\input{chapters/chapter4_methodology.tex}
+
+
+% Chapter 5: Project Scheduling and Cost Estimation
+\input{chapters/chapter5_project_scheduling.tex}
+
+
+% Chapter 6: Expected Outcomes
+\input{chapters/chapter6_expected_outcomes.tex}
+
+
+% ==========================================
+% REFERENCES
+% ==========================================
+
+\clearpage
+
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+
+% ==========================================
+% DOCUMENT ENDS
+% ==========================================
+
+\end{document}

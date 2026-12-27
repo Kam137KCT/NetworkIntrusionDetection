@@ -1,0 +1,642 @@
+\chapter{Requirement Analysis and System Design}
+
+\section{Requirement Analysis}
+
+The proposed Network Intrusion Detection System requires
+a combination of hardware resources, software tools,
+network monitoring components, and machine learning
+libraries. These requirements are identified based on
+the planned development, integration, and experimental
+evaluation of the system.
+
+The project will be developed and tested in a controlled
+virtual environment. Publicly available network traffic
+datasets will be used for model training and evaluation,
+while controlled network traffic will be generated
+to demonstrate live monitoring and intrusion detection.
+The following hardware and software requirements
+will support the implementation of the proposed system.
+
+\subsection{Hardware Requirements}
+
+The hardware requirements for the proposed system
+are selected to support machine learning model
+development, network traffic monitoring, and live
+intrusion detection experiments. The system will
+be developed using a computer capable of running
+the required development tools and a virtualized
+network environment.
+
+\begin{table}[H]
+\centering
+\caption{Hardware Requirements}
+\label{tab:hardware-requirements}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Component} & \textbf{Specification} \\
+\hline
+Processor & Intel Core i7 or equivalent \\
+\hline
+RAM & 16 GB or higher \\
+\hline
+Storage & 512 GB SSD or higher \\
+\hline
+Operating System & Windows 11 with Ubuntu virtual machine \\
+\hline
+Virtualization & Oracle VM VirtualBox or equivalent \\
+\hline
+Network Interface & Ethernet or Wi-Fi adapter \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Software Requirements}
+
+The proposed system will use a combination of
+programming languages, machine learning libraries,
+network monitoring tools, and visualization
+technologies. The selected software components
+will support dataset preprocessing, model
+development, live traffic monitoring, prediction
+generation, and result visualization.
+
+\begin{table}[H]
+\centering
+\caption{Software Requirements}
+\label{tab:software-requirements}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Software/Tool} & \textbf{Purpose} \\
+\hline
+Python & Primary programming language \\
+\hline
+Scikit-learn & Machine learning model development \\
+\hline
+Pandas and NumPy & Data preprocessing and numerical operations \\
+\hline
+SHAP & Explainability of machine learning predictions \\
+\hline
+Zeek & Live network monitoring and connection logging \\
+\hline
+Streamlit & Interactive dashboard development \\
+\hline
+Wireshark & Network packet inspection and troubleshooting \\
+\hline
+Ubuntu Linux & Environment for network monitoring and testing \\
+\hline
+Overleaf and LaTeX & Project proposal documentation \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Functional Requirements}
+
+The functional requirements describe the essential
+operations that the proposed Network Intrusion
+Detection System must perform. The system is
+expected to support both offline model development
+and live network traffic monitoring.
+
+The major functional requirements of the proposed
+system are as follows:
+
+\begin{enumerate}
+
+    \item \textbf{Dataset Loading:}
+    The system shall load the CIC-IDS2017 dataset
+    for model development and experimental evaluation.
+
+    \item \textbf{Data Preprocessing:}
+    The system shall clean network traffic records,
+    handle missing or invalid values, select relevant
+    features, and prepare data for machine learning.
+
+    \item \textbf{Model Training:}
+    The system shall train a Random Forest classifier
+    and a Decision Tree baseline model using labelled
+    network traffic data.
+
+    \item \textbf{Anomaly Detection:}
+    The system shall implement Isolation Forest
+    as a separate unsupervised anomaly detection
+    experiment.
+
+    \item \textbf{Live Network Monitoring:}
+    The system shall use Zeek to collect network
+    connection information from the controlled
+    testing environment.
+
+    \item \textbf{Intrusion Detection:}
+    The system shall process extracted network
+    flow features and classify compatible traffic
+    records as BENIGN or MALICIOUS using the
+    trained supervised model.
+
+    \item \textbf{Alert Generation:}
+    The system shall generate alerts when network
+    traffic is classified as potentially malicious.
+
+    \item \textbf{Prediction Explanation:}
+    The system shall use SHAP to explain selected
+    machine learning predictions by identifying
+    influential network traffic features.
+
+    \item \textbf{Dashboard Visualization:}
+    The system shall display network monitoring
+    information, detection results, alerts, and
+    selected prediction explanations through
+    a graphical dashboard.
+
+    \item \textbf{Performance Evaluation:}
+    The system shall provide evaluation results
+    using appropriate detection metrics and
+    computational performance measurements.
+
+\end{enumerate}
+
+\subsection{Use Case Diagram}
+
+The use case diagram illustrates the interaction
+between the external actors and the proposed
+Network Intrusion Detection System. It identifies
+the major functionalities provided by the system
+and the responsibilities of the actors.
+
+The Model Developer is responsible for preparing
+the dataset, preprocessing network traffic data,
+and developing and evaluating the machine
+learning models. The Network Administrator
+interacts with the live monitoring system to
+observe network traffic, view detection results,
+receive intrusion alerts, and examine selected
+prediction explanations and performance reports.
+
+\begin{figure}[H]
+\centering
+
+\includegraphics[
+    width=0.95\textwidth
+]{figures/UseCaseDiagramNID.png}
+
+\caption{Use Case Diagram of the Proposed NIDS}
+\label{fig:use-case-diagram}
+
+\end{figure}
+
+\section{Non-Functional Requirements}
+
+The non-functional requirements define the quality
+attributes and operational characteristics expected
+from the proposed Network Intrusion Detection System.
+These requirements focus on performance, reliability,
+usability, maintainability, and resource efficiency.
+
+The major non-functional requirements are as follows:
+
+\begin{enumerate}
+
+    \item \textbf{Performance:}
+    The system should process network flow records
+    with minimal delay and provide timely detection
+    results during live monitoring.
+
+    \item \textbf{Detection Reliability:}
+    The system should aim to achieve reliable
+    classification performance while minimizing
+    false positive and false negative predictions.
+
+    \item \textbf{Resource Efficiency:}
+    The system should operate within the available
+    hardware resources and minimize unnecessary
+    CPU and memory consumption.
+
+    \item \textbf{Explainability:}
+    The system should provide understandable
+    explanations for selected predictions without
+    introducing excessive computational overhead.
+
+    \item \textbf{Scalability:}
+    The system architecture should support future
+    improvements, including additional datasets,
+    machine learning models, and monitoring features.
+
+    \item \textbf{Usability:}
+    The dashboard should present detection results,
+    alerts, and performance information in a clear
+    and understandable manner.
+
+    \item \textbf{Maintainability:}
+    The system should use a modular architecture
+    so that individual components can be modified,
+    tested, and improved independently.
+
+    \item \textbf{Compatibility:}
+    The system should support integration between
+    the trained machine learning model and network
+    traffic information collected through Zeek,
+    provided that the required features are
+    compatible.
+
+    \item \textbf{Security:}
+    The monitoring and testing environment should
+    be isolated and configured to prevent
+    unauthorized access and unintended network
+    interference.
+
+\end{enumerate}
+
+\section{Feasibility Analysis}
+
+Feasibility analysis evaluates whether the proposed
+Network Intrusion Detection System can be successfully
+developed using the available technical resources,
+financial support, and project duration. The
+feasibility of the proposed system is evaluated
+from the following perspectives.
+
+\subsection{Technical Feasibility}
+
+The proposed system is technically feasible because
+it uses established programming languages, machine
+learning libraries, and network monitoring tools.
+Python and Scikit-learn will support data preprocessing
+and model development, while Zeek will be used for
+live network monitoring. SHAP will provide prediction
+explanations, and Streamlit will support dashboard
+development.
+
+The available computing environment, consisting
+of a Windows 11 host system, an Ubuntu virtual
+machine, 16 GB RAM, and SSD storage, provides
+a reasonable starting point for implementation
+and experimentation. However, virtual machine
+resource allocation and dataset processing will
+need to be managed carefully to avoid excessive
+resource consumption.
+
+\subsection{Economic Feasibility}
+
+The proposed system is economically feasible because
+its major software components and development tools
+are available as open-source or freely accessible
+resources. The CIC-IDS2017 dataset is publicly
+available for research purposes, reducing the need
+to collect and label a large network traffic dataset
+from scratch.
+
+The project can be developed using existing
+computing hardware and freely available development
+environments. Therefore, the overall development
+cost is expected to remain relatively low.
+
+\subsection{Operational Feasibility}
+
+The proposed system is operationally feasible
+because it is intended to operate within a controlled
+network environment. Zeek will collect network
+connection information, and the trained machine
+learning model will analyze compatible flow features
+to identify potentially malicious traffic.
+
+A dashboard will provide a user-friendly interface
+for displaying detection results, alerts, and
+prediction explanations. The system will operate
+as a monitoring and detection solution without
+automatically blocking network connections.
+
+\subsection{Schedule Feasibility}
+
+The project is planned to be completed within
+the allocated final-year project period. Its
+development will be divided into manageable
+phases, including literature review, dataset
+preparation, model development, live monitoring
+integration, dashboard development, testing,
+and documentation.
+
+The modular development approach will allow
+individual components to be implemented and
+tested independently before integrating them
+into the complete system.
+
+\section{System Design}
+
+The proposed Network Intrusion Detection System
+will follow a modular architecture consisting of
+data preprocessing, machine learning model
+development, live network monitoring, intrusion
+detection, explainability, and visualization
+components.
+
+The system will operate through two main
+workflows. The first workflow involves offline
+model development using the CIC-IDS2017 dataset.
+The dataset will be preprocessed and used to
+train and evaluate the selected machine learning
+models. The second workflow involves live network
+monitoring, where Zeek will collect network
+connection information from the controlled
+testing environment. Compatible features will
+then be passed to the trained model for intrusion
+detection.
+
+When suspicious traffic is identified, the system
+will generate an alert and provide explanations
+for selected predictions using SHAP. The results
+will be presented through a Streamlit dashboard
+to support monitoring and analysis.
+
+The overall system design is intended to maintain
+a clear separation between model development,
+live traffic monitoring, prediction generation,
+and result visualization. This modular approach
+will simplify implementation, testing, and
+future improvements.
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    block/.style={
+        rectangle,
+        draw,
+        rounded corners,
+        align=center,
+        minimum width=3.8cm,
+        minimum height=0.9cm,
+        font=\small
+    },
+    arrow/.style={
+        -{Stealth},
+        thick
+    }
+]
+
+% Offline workflow
+\node[block] (dataset) {CIC-IDS2017 Dataset};
+
+\node[block, below=of dataset] (preprocess)
+{Data Preprocessing};
+
+\node[block, below=of preprocess] (training)
+{Model Training and Evaluation\\
+Random Forest, Decision Tree};
+
+\node[block, below=of training] (model)
+{Trained Machine Learning Model};
+
+% Live workflow
+\node[block, right=3cm of preprocess] (traffic)
+{Live Network Traffic};
+
+\node[block, below=of traffic] (zeek)
+{Zeek Network Monitoring};
+
+\node[block, below=of zeek] (features)
+{Feature Extraction and Alignment};
+
+\node[block, below=of features] (prediction)
+{Intrusion Detection};
+
+% Output workflow
+\node[block, below=of prediction] (explanation)
+{Alerts and SHAP Explanations};
+
+\node[block, below=of explanation] (dashboard)
+{Streamlit Dashboard};
+
+% Offline arrows
+\draw[arrow] (dataset) -- (preprocess);
+\draw[arrow] (preprocess) -- (training);
+\draw[arrow] (training) -- (model);
+
+% Live arrows
+\draw[arrow] (traffic) -- (zeek);
+\draw[arrow] (zeek) -- (features);
+\draw[arrow] (features) -- (prediction);
+\draw[arrow] (prediction) -- (explanation);
+\draw[arrow] (explanation) -- (dashboard);
+
+% Model integration
+\draw[arrow] (model.east) -- ++(0.7,0)
+|- (prediction.west);
+
+\end{tikzpicture}
+
+\caption{Overall System Architecture of the Proposed NIDS}
+\label{fig:system-architecture}
+
+\end{figure}
+
+\begin{figure}[H]
+\centering
+
+\includegraphics[
+    width=0.95\textwidth
+]{figures/DFDLevel0.png}
+
+\caption{Data Flow Diagram Level 0 of the Proposed NIDS}
+\label{fig:data-flow-diagram}
+
+\end{figure}
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[
+    process/.style={
+        rectangle,
+        rounded corners,
+        draw,
+        minimum width=3.2cm,
+        minimum height=1cm,
+        align=center,
+        font=\small
+    },
+    datastore/.style={
+        rectangle,
+        draw,
+        minimum width=3.2cm,
+        minimum height=0.8cm,
+        align=center,
+        font=\small
+    },
+    entity/.style={
+        rectangle,
+        draw,
+        minimum width=2.8cm,
+        minimum height=0.9cm,
+        align=center,
+        font=\small
+    },
+    arrow/.style={
+        -{Stealth},
+        thick
+    }
+]
+
+% External entities
+\node[entity] (dataset) at (-6,3)
+{CIC-IDS2017 Dataset};
+
+\node[entity] (network) at (6,3)
+{Network Environment};
+
+\node[entity] (admin) at (6,-5)
+{Network Administrator};
+
+% Offline processes
+\node[process] (preprocess) at (-3,1)
+{1.0 Data Preprocessing};
+
+\node[process] (training) at (-3,-1)
+{2.0 Model Training};
+
+\node[datastore] (model) at (-3,-3)
+{D1: Trained Model};
+
+% Live processes
+\node[process] (monitoring) at (3,1)
+{3.0 Live Network Monitoring};
+
+\node[process] (features) at (3,-1)
+{4.0 Feature Extraction and Alignment};
+
+\node[process] (detection) at (3,-3)
+{5.0 Intrusion Detection};
+
+\node[process] (output) at (3,-5)
+{6.0 Alerts and Dashboard};
+
+% Offline data flow
+\draw[arrow] (dataset) -- (preprocess);
+\draw[arrow] (preprocess) -- (training);
+\draw[arrow] (training) -- (model);
+
+% Live data flow
+\draw[arrow] (network) -- (monitoring);
+\draw[arrow] (monitoring) -- (features);
+\draw[arrow] (features) -- (detection);
+\draw[arrow] (detection) -- (output);
+
+% Model integration
+\draw[arrow] (model.east) -- ++(0.5,0)
+|- (detection.west);
+
+% Administrator interaction
+\draw[arrow] (output) -- (admin);
+
+\end{tikzpicture}
+
+\caption{Level 1 Data Flow Diagram of the Proposed NIDS}
+\label{fig:dfd-level1}
+
+\end{figure}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.85\textwidth]
+% {figures/dfd_level0.png}
+% \caption{Level 0 Data Flow Diagram of the Proposed NIDS}
+% \label{fig:dfd-level0-drawio}
+% \end{figure}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.95\textwidth]
+% {figures/dfd_level1.png}
+% \caption{Level 1 Data Flow Diagram of the Proposed NIDS}
+% \label{fig:dfd-level1-drawio}
+% \end{figure}
+
+The Level 0 Data Flow Diagram illustrates the proposed
+Network Intrusion Detection System as a single process
+interacting with external entities. It shows how the
+system receives the CIC-IDS2017 dataset and live network
+traffic while providing monitoring information,
+alerts, and reports to the network administrator.
+
+The Level 1 Data Flow Diagram provides a more detailed
+representation of the internal processes of the
+proposed system. It illustrates the flow of data
+through preprocessing, model training, live network
+monitoring, feature extraction, intrusion detection,
+and alert generation. It also represents the data
+stores used to maintain the processed dataset and
+trained machine learning model.
+
+\subsection{Sequence Diagram}
+
+The sequence diagram illustrates the interaction
+between the major components of the proposed Network
+Intrusion Detection System during live network
+monitoring and intrusion detection.
+
+The process begins when the network environment
+generates traffic that is monitored by Zeek.
+Zeek collects connection logs and forwards the
+required information to the feature extraction
+component. The extracted features are validated
+and aligned with the feature format expected by
+the trained machine learning model.
+
+The machine learning detection engine processes
+the validated features and generates a prediction
+classifying the network flow as either BENIGN
+or MALICIOUS. For selected predictions, the SHAP
+explainer generates feature contribution values
+to provide insight into the model's decision.
+
+Finally, the dashboard displays the prediction
+results and relevant explanations. When traffic
+is classified as MALICIOUS, the system generates
+an intrusion alert for the network administrator.
+For BENIGN traffic, the classification result
+is displayed without generating an intrusion alert.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]
+{figures/SequenceDiagram.png}
+\caption{Sequence Diagram of the Proposed NIDS}
+\label{fig:sequence-diagram}
+\end{figure}
+
+\subsection{Activity Diagram}
+
+The activity diagram represents the operational
+workflow of the proposed Network Intrusion Detection
+System during live network monitoring. It illustrates
+the sequence of activities performed by the system,
+from network traffic monitoring to intrusion
+classification and result visualization.
+
+The process begins with network monitoring using
+Zeek, which collects connection information from
+the controlled network environment. The collected
+information is passed to the feature extraction
+component, where the required network flow features
+are extracted and validated.
+
+The trained machine learning model then processes
+the validated features and classifies the network
+traffic as either BENIGN or MALICIOUS. Based on
+the prediction, the system follows an appropriate
+decision path. If the traffic is classified as
+MALICIOUS, an intrusion alert is generated. If
+the traffic is classified as BENIGN, the result
+is displayed without generating an intrusion alert.
+
+For selected predictions, SHAP is used to generate
+feature contribution explanations. Finally, the
+dashboard presents the detection results, alerts,
+and relevant explanations to the network administrator.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]
+{figures/ActivityDiagram.png}
+\caption{Activity Diagram of the Proposed NIDS}
+\label{fig:activity-diagram}
+\end{figure}

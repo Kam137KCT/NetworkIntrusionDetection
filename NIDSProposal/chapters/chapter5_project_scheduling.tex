@@ -1,0 +1,147 @@
+\chapter{Project Scheduling and Cost Estimation}
+
+This chapter presents the proposed project
+schedule and estimated budget required for the
+development of the Network Intrusion Detection
+System. The project activities are organized
+into different phases to ensure systematic
+implementation within the available academic
+timeframe.
+
+The project schedule includes literature review,
+requirement analysis, dataset preparation,
+machine learning model development, explainability
+implementation, live network monitoring,
+system integration, testing, evaluation, and
+documentation. The activities will be carried
+out in a planned sequence, with some tasks
+performed concurrently where appropriate.
+
+The estimated budget considers the resources
+required for project development, implementation,
+testing, and documentation. Existing hardware
+and freely available software tools will be
+utilized wherever possible to minimize the
+overall project cost.
+
+\section{Project Task Breakdown}
+
+The project will be divided into several
+activities, each representing an important
+phase of the development process. The activities
+will be organized according to their dependencies
+and implementation requirements.
+
+The major project activities are listed below:
+
+\begin{enumerate}
+
+    \item \textbf{Literature Review:}
+    Review existing research papers, publications,
+    and related studies on machine learning-based
+    network intrusion detection and explainable
+    artificial intelligence.
+
+    \item \textbf{Requirement Analysis and System
+    Design:}
+    Identify functional and non-functional
+    requirements and prepare the system architecture
+    and design diagrams.
+
+    \item \textbf{Dataset Collection and
+    Preprocessing:}
+    Obtain the CIC-IDS2017 dataset, analyze its
+    characteristics, and perform the necessary
+    data cleaning and preprocessing.
+
+    \item \textbf{Machine Learning Model
+    Development:}
+    Implement and train Random Forest and
+    Decision Tree classifiers and conduct a
+    separate Isolation Forest experiment.
+
+    \item \textbf{Model Evaluation and
+    Explainability:}
+    Evaluate detection performance and integrate
+    SHAP to explain selected predictions.
+
+    \item \textbf{Live Network Monitoring:}
+    Configure Zeek, establish the controlled
+    testing environment, and implement network
+    flow feature extraction and alignment.
+
+    \item \textbf{System Integration and Dashboard
+    Development:}
+    Integrate the trained model, live monitoring
+    pipeline, explainability component, and
+    Streamlit dashboard.
+
+    \item \textbf{Testing and Performance
+    Evaluation:}
+    Test the complete system and evaluate its
+    detection performance, processing latency,
+    resource consumption, and explainability.
+
+    \item \textbf{Documentation and Final
+    Preparation:}
+    Prepare the final project report, organize
+    implementation results, and prepare the
+    project demonstration.
+
+\end{enumerate}
+
+\section{Project Gantt Chart}
+
+The Gantt chart presents the proposed project
+schedule over a period of sixteen weeks. It
+illustrates the estimated duration and sequence
+of the major project activities. Some activities
+will be carried out concurrently to make
+effective use of the available project time.
+
+\begin{figure}[H]
+\centering
+
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    x unit=0.48cm,
+    y unit chart=0.65cm,
+    title height=1,
+    bar height=0.55,
+    group height=0.6,
+    bar label font=\scriptsize,
+    group label font=\scriptsize\bfseries,
+    title label font=\small\bfseries,
+    milestone label font=\scriptsize,
+    bar/.append style={fill=blue!35},
+    group/.append style={fill=gray!35},
+    milestone/.append style={fill=red!60}
+]{1}{16}
+
+\gantttitle{Proposed Project Schedule (16 Weeks)}{16} \\
+\gantttitlelist{1,...,16}{1} \\
+
+\ganttbar{Literature Review}{1}{3} \\
+\ganttbar{Requirement Analysis and Design}{2}{4} \\
+\ganttbar{Dataset Collection and Preprocessing}{4}{6} \\
+\ganttbar{ML Model Development}{6}{9} \\
+\ganttbar{Model Evaluation and SHAP}{9}{11} \\
+\ganttbar{Live Network Monitoring}{9}{12} \\
+\ganttbar{System Integration and Dashboard}{11}{13} \\
+\ganttbar{Testing and Performance Evaluation}{13}{15} \\
+\ganttbar{Documentation and Final Preparation}{14}{16}
+
+\end{ganttchart}
+
+\caption{Proposed Gantt Chart for Project Development}
+\label{fig:project-gantt-chart}
+
+\end{figure}
+
+\section{Estimated Project Cost}
+
+The proposed Network Intrusion Detection System
+will primarily utilize existing computing
+resources and freely available software tools.
+Therefore, the overall development cost will be zero.
